@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dota 2, ardeiven</title>
+<meta name="description" content="Undying in 3D and recent Dota 2 numbers.">
+<meta property="og:title" content="Dota 2">
+<meta property="og:description" content="Undying in 3D and recent Dota 2 numbers.">
+<meta name="theme-color" content="#23282a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2323282a'/><text x='16' y='24' font-family='Arial,sans-serif' font-weight='700' font-size='26' text-anchor='middle' fill='%23f4f4f1'>a</text></svg>">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="inner">
+<header class="painting">
+<div id="undying"><img class="still" src="../undying/still.webp" alt="Undying in a horned golden helmet, on fire"></div><h1><a href="../">ardeiven</a></h1>
+<p>Software and investigations</p>
+<div class="out"><a href="https://github.com/Ardeiven">GitHub</a><a href="https://t.me/ardeiven_log">Channel</a><a href="https://t.me/ardeiven">Contact</a></div>
+</header>
+<div class="page">
+<p class="back"><a href="../">← All work</a></p>
+<main>
+<h2 class="title">Dota 2</h2>
+<p class="intro">I play support, mostly Undying. Here he wears Direstone Desecration and the bugged Trail of Burning Doom. Drag to turn him.</p>
+<p id="rank"></p><p id="sum" style="margin-top:0"></p>
+<div class="bars" id="bars" role="img" aria-label="Last games, oldest first, tall bars are wins"></div>
+<div class="heroes" id="heroes"></div>
+<script>
+{
+  // обезличенная сводка, её пишет tools/update-dota.py
+  const $ = id => document.getElementById(id), make = (t, p) => Object.assign(document.createElement(t), p);
+  fetch('../dota.json').then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+    const won = d.form.filter(Boolean).length;
+    $('rank').textContent = d.rank + (d.mmr ? `, about ${d.mmr} MMR` : '');
+    $('sum').textContent = `Won ${won} of the last ${d.form.length}, KDA ${d.kda}.`;
+    for (const x of d.form) $('bars').append(make('i', { className: x ? 'w' : 'l' }));
+    for (const h of d.heroes) { const f = make('figure', {}); f.append(make('img', { src: '../' + h.img, alt: '', width: 256, height: 144 }), make('figcaption', { textContent: h.name })); $('heroes').append(f); }
+  }).catch(() => { $('rank').textContent = 'No numbers right now'; });
+}
+</script><script type="module">
+  // модель собирается в tools/undying; если 3D недоступно, остаётся готовый кадр
+  import { mount } from '../undying/undying.min.js';
+  const box = document.querySelector('#undying'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  mount(box, { base: '../undying/', still: calm ? 1 : null }).then(() => box.classList.add('live')).catch(() => box.querySelector('canvas')?.remove());
+</script>
+</main>
+<footer><span>Dota 2 model, effect and art: Valve</span><a class="next" href="../focusd/">Linux without stutter →</a></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smaller tools, ardeiven</title>
+<meta name="description" content="Smaller programs by ardeiven.">
+<meta property="og:title" content="Smaller tools">
+<meta property="og:description" content="Smaller programs by ardeiven.">
+<meta name="theme-color" content="#23282a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2323282a'/><text x='16' y='24' font-family='Arial,sans-serif' font-weight='700' font-size='26' text-anchor='middle' fill='%23f4f4f1'>a</text></svg>">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="inner">
+<header class="painting">
+<div class="stage on" id="s-tools"><pre>/* does this program get a fast core? */
+ts = bpf_map_lookup_elem(&amp;gpu_submit, &amp;tid);
+if (ts &amp;&amp; now - *ts &lt; gpu_hot_ns) {
+    stat_inc(STAT_CLS_GPU);
+    return CLS_FAST;
+}
+
+if ((p-&gt;flags &amp; PF_KTHREAD) ||
+    p-&gt;policy == SCHED_BATCH ||
+    p-&gt;policy == SCHED_IDLE ||
+    p-&gt;static_prio &gt; NICE_0_PRIO) {
+    stat_inc(STAT_CLS_BG);
+    t-&gt;strict = 1;
+    return CLS_EFF;
+}
+
+if (burst &lt; interactive_ns) {
+    stat_inc(STAT_CLS_BURST_FAST);
+    return CLS_FAST;
+}</pre></div><h1><a href="../">ardeiven</a></h1>
+<p>Software and investigations</p>
+<div class="out"><a href="https://github.com/Ardeiven">GitHub</a><a href="https://t.me/ardeiven_log">Channel</a><a href="https://t.me/ardeiven">Contact</a></div>
+</header>
+<div class="page">
+<p class="back"><a href="../">← All work</a></p>
+<main>
+<h2 class="title">Smaller tools</h2>
+<p class="intro">Written for my own computer first.</p>
+<h3>scx_zen</h3><p>A processor scheduler for laptops with fast and efficient cores. Sound, the desktop and games get the fast ones. C and eBPF. The code shown here is from it.</p><h3>zen-dsp</h3><p>Real-time sound processing for PipeWire with a limiter that adds no delay. Rust.</p><h3>uringcache</h3><p>A disk cache that reads from the SSD straight into its own memory. Rust.</p><h3>logs</h3><p>A system log viewer for the terminal. Python.</p><h3>osint-audit-bot</h3><p>A Telegram bot that shows what strangers can find about your own accounts. Python.</p>
+<p class="note">Names without a link are not public yet.</p>
+</main>
+<footer><span></span><a class="next" href="../dota/">Dota 2 →</a></footer>
+</div>
+</body>
+</html>

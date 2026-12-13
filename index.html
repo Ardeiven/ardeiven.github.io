@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ardeiven</title>
+<meta name="description" content="Linux software, photo investigations and Dota, by ardeiven.">
+<meta property="og:title" content="ardeiven">
+<meta property="og:description" content="Linux software, photo investigations and Dota, by ardeiven.">
+<meta name="theme-color" content="#23282a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2323282a'/><text x='16' y='24' font-family='Arial,sans-serif' font-weight='700' font-size='26' text-anchor='middle' fill='%23f4f4f1'>a</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+<header class="painting">
+<div class="stage" id="s-focusd"><div class="sweep"><div class="grid"></div><div class="grid calm"></div></div><p class="cap">600 frames with 60 background threads running. Orange frames were late. The line is focusd switching on.</p></div><div class="stage" id="s-cases"><div class="bari"><img src="bari-1991.jpg" alt="A cargo ship covered with people beside a crowded pier"><span class="spot" style="left:59%;top:18%">1</span><span class="spot" style="left:82%;top:41%">2</span><span class="spot" style="left:88%;top:20%">3</span><span class="spot" style="left:62%;top:94%">4</span></div></div><div class="stage" id="s-umbra"><svg viewBox="0 0 600 392" role="img" aria-label="Path of the sun over Bari on 8 August 1991"><path d="M33.1 352.8 L37.2 344.4 L41.3 336.0 L45.3 327.5 L49.3 319.0 L53.2 310.3 L57.2 301.6 L61.1 292.8 L65.0 284.0 L69.0 275.2 L72.9 266.3 L76.9 257.3 L80.9 248.4 L85.0 239.5 L89.1 230.5 L93.3 221.6 L97.6 212.6 L102.0 203.7 L106.5 194.8 L111.2 186.0 L116.0 177.2 L121.0 168.5 L126.3 159.9 L131.8 151.4 L137.5 142.9 L143.6 134.7 L150.0 126.6 L156.8 118.7 L164.1 111.0 L171.9 103.6 L180.2 96.5 L189.1 89.8 L198.7 83.5 L209.0 77.7 L220.1 72.4 L231.8 67.8 L244.3 63.8 L257.5 60.7 L271.2 58.4 L285.2 56.9 L299.6 56.4 L313.9 56.9 L328.0 58.3 L341.7 60.6 L354.9 63.7 L367.4 67.6 L379.2 72.2 L390.2 77.5 L400.6 83.3 L410.2 89.6 L419.1 96.3 L427.5 103.3 L435.3 110.7 L442.6 118.4 L449.4 126.3 L455.9 134.4 L461.9 142.6 L467.7 151.0 L473.2 159.6 L478.4 168.2 L483.5 176.9 L488.3 185.7 L493.0 194.5 L497.5 203.4 L501.9 212.3 L506.2 221.3 L510.4 230.2 L514.5 239.2 L518.6 248.2 L522.6 257.1 L526.6 266.1 L530.5 275.0 L534.5 283.8 L538.4 292.7 L542.3 301.5 L546.2 310.2 L550.2 318.9 L554.2 327.5 L558.2 336.0 L562.2 344.4 L566.3 352.7"/><line x1="0" y1="350" x2="600" y2="350"/><circle cx="58" cy="300" r="4"/><text x="46" y="292" text-anchor="end">7:00</text><circle cx="104" cy="199" r="4"/><text x="92" y="191" text-anchor="end">9:00</text><circle cx="170" cy="105" r="4"/><text x="158" y="97" text-anchor="end">11:00</text><line x1="302" y1="56" x2="302" y2="350" stroke-dasharray="3 6"/><circle class="sun" cx="302" cy="56" r="17"/><text x="330" y="54" class="big">13:00, 65° high</text><circle cx="432" cy="107" r="4"/><text x="444" y="99" text-anchor="start">15:00</text><circle cx="497" cy="202" r="4"/><text x="509" y="194" text-anchor="start">17:00</text><circle cx="543" cy="303" r="4"/><text x="555" y="295" text-anchor="start">19:00</text><text x="30" y="376" text-anchor="middle">east</text><text x="302" y="376" text-anchor="middle">south</text><text x="570" y="376" text-anchor="middle">west</text></svg><p class="cap">The sun over Bari on 8 August 1991</p></div><div class="stage" id="s-tools"><pre>/* does this program get a fast core? */
+ts = bpf_map_lookup_elem(&amp;gpu_submit, &amp;tid);
+if (ts &amp;&amp; now - *ts &lt; gpu_hot_ns) {
+    stat_inc(STAT_CLS_GPU);
+    return CLS_FAST;
+}
+
+if ((p-&gt;flags &amp; PF_KTHREAD) ||
+    p-&gt;policy == SCHED_BATCH ||
+    p-&gt;policy == SCHED_IDLE ||
+    p-&gt;static_prio &gt; NICE_0_PRIO) {
+    stat_inc(STAT_CLS_BG);
+    t-&gt;strict = 1;
+    return CLS_EFF;
+}
+
+if (burst &lt; interactive_ns) {
+    stat_inc(STAT_CLS_BURST_FAST);
+    return CLS_FAST;
+}</pre></div><div class="stage" id="s-dota"><img class="still" src="undying/still.webp" alt=""></div><h1><a href="./">ardeiven</a></h1>
+<p>Software and investigations</p>
+<div class="out"><a href="https://github.com/Ardeiven">GitHub</a><a href="https://t.me/ardeiven_log">Channel</a><a href="https://t.me/ardeiven">Contact</a></div>
+</header>
+<div class="page">
+
+<main>
+<p class="intro">I’m a computer science student. When something on my computer annoys me, I write a program that fixes it. When a photo online looks wrong, I find out where it was taken. When I set a goal, I reach it, whatever it takes.</p>
+<ul class="hub">
+<li data-stage="focusd"><a class="to" href="focusd/"><b>Linux without stutter</b><span>focusd, Rust. 600 late frames down to 0</span></a></li>
+<li data-stage="cases"><a class="to" href="investigations/"><b>Photo investigations</b><span>A “World War II” ship that turned out to be Bari, 1991</span></a></li>
+<li data-stage="umbra"><a class="to" href="umbra/"><b>Photo checker</b><span>umbra, Python. Metadata, editing, time from shadows</span></a></li>
+<li data-stage="tools"><a class="to" href="tools/"><b>Smaller tools</b><span>Scheduler, sound, disk cache, logs, privacy bot</span></a></li>
+<li data-stage="dota"><a class="to" href="dota/"><b>Dota 2</b><span><span id=line>Support</span></span></a></li>
+</ul>
+<p class="hire">Open to internships, junior roles and paid work. <a href="https://t.me/ardeiven">Write to me</a></p>
+<script>
+{
+  // наведение или фокус на строке меняет картинку слева; без мыши всё и так написано в строках
+  const $ = id => document.getElementById(id);
+  for (const li of document.querySelectorAll('[data-stage]')) {
+    const s = $('s-' + li.dataset.stage), on = () => s.classList.add('on'), off = () => s.classList.remove('on');
+    li.onmouseenter = on; li.onmouseleave = off; li.addEventListener('focusin', on); li.addEventListener('focusout', off);
+  }
+  // обезличенная сводка, её пишет tools/update-dota.py
+  fetch('dota.json').then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+    const rank = d.rank + (d.mmr ? `, about ${d.mmr} MMR` : '');
+    $('line').textContent = `Support. ${rank}`;
+  }).catch(() => {});
+}
+</script>
+</main>
+<footer><span>Painting: J. M. W. Turner, Snow Storm, 1842. Photo: Kosta Korçari, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>, enlarged, numbers added.</span></footer>
+</div>
+</body>
+</html>

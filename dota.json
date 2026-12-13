@@ -1,0 +1,41 @@
+{
+ "rank": "Archon",
+ "form": [
+  1,
+  1,
+  0,
+  1,
+  1,
+  1,
+  1,
+  1,
+  0,
+  1,
+  0,
+  1,
+  0,
+  0,
+  1,
+  1,
+  1,
+  0,
+  0,
+  0
+ ],
+ "kda": 3.2,
+ "heroes": [
+  {
+   "name": "Undying",
+   "img": "hero-0.png"
+  },
+  {
+   "name": "Warlock",
+   "img": "hero-1.png"
+  },
+  {
+   "name": "Skywrath Mage",
+   "img": "hero-2.png"
+  }
+ ],
+ "mmr": 2380
+}
